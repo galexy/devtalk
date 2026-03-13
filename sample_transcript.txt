@@ -1,0 +1,13 @@
+Alice: Hey Bob, did you see the pull request I put up for the authentication refactor?
+Bob: Yeah I took a look this morning. You're switching from JWT to session tokens right?
+Alice: Exactly. The JWTs were getting way too bloated. We had like 15 custom claims stuffed in there.
+Bob: I noticed that. The middleware changes look clean though. One thing I wasn't sure about, why did you add that Redis dependency?
+Alice: So the session store needs something fast for lookups. We were considering Postgres but the latency on every single request would add up.
+Bob: Makes sense. Have you load tested it yet?
+Alice: Not formally. I ran some quick benchmarks locally, getting about 2 milliseconds per session lookup which is way better than the 30 we were seeing with the database.
+Bob: Nice. What about session invalidation? That was the main selling point of JWTs, you didn't need a central store to validate them.
+Alice: Good question. I added a revocation list in Redis with a TTL matching the session lifetime. So worst case if Redis goes down, sessions expire naturally.
+Bob: That's a reasonable tradeoff. What does the rollback plan look like if something goes wrong in production?
+Alice: I built a feature flag for it. We can flip back to JWT validation with a config change, no deploy needed.
+Bob: Smart. I'll approve the PR. Just add a comment explaining the Redis failover behavior for whoever's on call next week.
+Alice: Will do. Thanks for the thorough review!

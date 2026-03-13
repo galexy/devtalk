@@ -1,0 +1,12 @@
+[project]
+name = "devtalk"
+version = "0.1.0"
+description = "Generate developer conversation audio using Gemini 2.5 Pro TTS"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=1.16.0",
+]
+
+[project.scripts]
+devtalk = "devtalk:main"
